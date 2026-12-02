@@ -1,13 +1,31 @@
 Dialogue with the Wall — файлы для этой папки (7 картин).
 Папка на диске всё ещё называется back-to-the-world — так уже загруженные фото не нужно никуда переносить.
-cover.jpg                    — обложка коллекции (сейчас — Gala in white)
-gala-in-white.jpg            — Gala in white (также первая картина в сетке)
-girls-in-blue.jpg            — Girls in Blue (раньше Turned Away)
-woman-in-pink-and-green.jpg  — Woman in Pink and Green (раньше The Wall)
-boy-in-blue.jpg               — Boy in Blue (раньше Silence I)
-man-in-green.jpg              — Man in Green (раньше Boundary)
-man-in-yellow.jpg             — Man in Yellow (раньше Alone)
-boy-in-purple.jpg             — Boy in Purple (раньше Reflection, объединена с Silence II)
 
-silence-ii.jpg, distance.jpg, the-wall.jpg, silence-i.jpg, boundary.jpg, alone.jpg,
-reflection.jpg, turned-away.jpg больше не используются в коде (файлы переименованы/объединены).
+cover.jpg                         — обложка коллекции (= Gala in white)
+gala-in-white.jpg                 — Gala in white (основное фото)
+gala-in-white-2.jpg               — доп. фото: картина в интерьере
+gala-in-white-3.jpg               — доп. фото: фрагмент
+gala-in-white-4.jpg               — доп. фото: фрагмент
+girls-in-blue.jpg                 — Girls in Blue (основное фото)
+girls-in-blue-2.jpg               — доп. фото: картина в интерьере
+girls-in-blue-3.jpg               — доп. фото: фрагмент
+girls-in-blue-4.jpg               — доп. фото: фрагмент
+girls-in-blue-5.jpg               — доп. фото: фрагмент
+woman-in-pink-and-green.jpg       — Woman in Pink and Green (основное фото)
+woman-in-pink-and-green-2.jpg     — доп. фото: картина в интерьере
+woman-in-pink-and-green-3.jpg     — доп. фото: фрагмент
+woman-in-pink-and-green-4.jpg     — доп. фото: фрагмент
+boy-in-blue.jpg                   — Boy in Blue
+man-in-green.jpg                  — Man in Green (основное фото)
+man-in-green-2.jpg                — доп. фото: картина в интерьере
+man-in-green-3.jpg                — доп. фото: фрагмент
+man-in-yellow.jpg                 — Man in Yellow (основное фото)
+man-in-yellow-2.jpg               — доп. фото: картина в интерьере
+man-in-yellow-3.jpg               — доп. фото: фрагмент
+man-in-yellow-4.jpg               — доп. фото: фрагмент
+boy-in-purple.jpg                 — Boy in Purple (основное фото)
+boy-in-purple-2.jpg               — доп. фото: картина в интерьере
+
+Чтобы добавить ещё фото к любой картине — назовите файл так же,
+как основной, плюс "-2", "-3" и т.д. (например boy-in-blue-2.jpg),
+и добавьте в js/main.js полю images у этой картины нужное число.

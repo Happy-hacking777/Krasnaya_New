@@ -22,13 +22,13 @@
         "The figures turned away seem to choose a space of silence, where nothing needs to be explained or displayed. The wall becomes a boundary between the outer and inner worlds, the visible and the hidden.\n\n"+
         "What happens when a person stops being a reflection of the world around them and is left alone with themselves?",
       works:[
-        {title:'Gala in white', size:'170 × 55 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€6,700', palette:'pal-a'},
-        {title:'Girls in Blue', size:'150 × 150 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,300', palette:'pal-d'},
-        {title:'Woman in Pink and Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-f'},
+        {title:'Gala in white', size:'170 × 55 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€6,700', palette:'pal-a', images:4},
+        {title:'Girls in Blue', size:'150 × 150 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,300', palette:'pal-d', images:5},
+        {title:'Woman in Pink and Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-f', images:4},
         {title:'Boy in Blue', size:'160 × 110 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€4,500', palette:'pal-e'},
-        {title:'Man in Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-d'},
-        {title:'Man in Yellow', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,900', palette:'pal-a'},
-        {title:'Boy in Purple', size:'180 × 100 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,700', palette:'pal-b'}
+        {title:'Man in Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-d', images:3},
+        {title:'Man in Yellow', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,900', palette:'pal-a', images:4},
+        {title:'Boy in Purple', size:'180 × 100 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,700', palette:'pal-b', images:2}
       ]
     },
     {
@@ -71,11 +71,11 @@
         "Loosely connected by process rather than theme, they capture moments of experimentation: a form tested, a colour explored, an idea followed simply to see where it leads.\n\n"+
         "Together they form a quieter, more open kind of collection — one that keeps growing alongside the more defined series.",
       works:[
-        {title:'Study I', size:'40 × 30 cm', year:'2025', price:'€480', palette:'pal-c'},
-        {title:'Fragment', size:'30 × 30 cm', year:'2024', price:'€360', palette:'pal-b'},
-        {title:'Sketch for a Larger Work', size:'50 × 40 cm', year:'2025', price:'€620', palette:'pal-a'},
+        {title:'Study I', size:'40 × 30 cm', year:'2025', price:null, palette:'pal-c'},
+        {title:'Fragment', size:'30 × 30 cm', year:'2024', price:null, palette:'pal-b'},
+        {title:'Sketch for a Larger Work', size:'50 × 40 cm', year:'2025', price:null, palette:'pal-a'},
         {title:'Untitled', size:'60 × 45 cm', year:'2024', price:null, palette:'pal-d'},
-        {title:'Study II', size:'35 × 30 cm', year:'2025', price:'€420', palette:'pal-e'}
+        {title:'Study II', size:'35 × 30 cm', year:'2025', price:null, palette:'pal-e'}
       ]
     },
     {
@@ -90,11 +90,11 @@
         "Draft copy — replace with final text.",
       works:[
         {title:'Marginalia', size:'30 × 30 cm', year:'2025', price:null, palette:'pal-c'},
-        {title:'Echo', size:'50 × 40 cm', year:'2024', price:'€520', palette:'pal-e'},
-        {title:'Interlude', size:'45 × 35 cm', year:'2024', price:'€480', palette:'pal-a'},
-        {title:'Passage', size:'50 × 45 cm', year:'2024', price:'€560', palette:'pal-c'},
-        {title:'Study III', size:'40 × 35 cm', year:'2025', price:'€460', palette:'pal-f'},
-        {title:'Trace', size:'35 × 25 cm', year:'2025', price:'€340', palette:'pal-d'},
+        {title:'Echo', size:'50 × 40 cm', year:'2024', price:null, palette:'pal-e'},
+        {title:'Interlude', size:'45 × 35 cm', year:'2024', price:null, palette:'pal-a'},
+        {title:'Passage', size:'50 × 45 cm', year:'2024', price:null, palette:'pal-c'},
+        {title:'Study III', size:'40 × 35 cm', year:'2025', price:null, palette:'pal-f'},
+        {title:'Trace', size:'35 × 25 cm', year:'2025', price:null, palette:'pal-d'},
         {title:'Untitled II', size:'55 × 40 cm', year:'2025', price:null, palette:'pal-b'}
       ]
     }
@@ -182,6 +182,32 @@
     }
   };
 
+  // Flips between the photos of a multi-image piece (main shot, detail
+  // fragments, in-room views). dir is -1 (prev) or 1 (next).
+  window.pieceNav = function(btn, dir){
+    var wrap = btn.closest('.gallery-wrap');
+    if(!wrap) return;
+    var frames = wrap.querySelectorAll('.gallery-frame');
+    if(frames.length < 2) return;
+    var idx = parseInt(wrap.getAttribute('data-index') || '0', 10);
+    idx = (idx + dir + frames.length) % frames.length;
+    setPieceFrame(wrap, idx);
+  };
+
+  window.pieceGoto = function(btn, idx){
+    var wrap = btn.closest('.gallery-wrap');
+    if(!wrap) return;
+    setPieceFrame(wrap, idx);
+  };
+
+  function setPieceFrame(wrap, idx){
+    var frames = wrap.querySelectorAll('.gallery-frame');
+    var dots = wrap.querySelectorAll('.gallery-dot');
+    frames.forEach(function(f, i){ f.classList.toggle('active', i === idx); });
+    dots.forEach(function(dt, i){ dt.classList.toggle('active', i === idx); });
+    wrap.setAttribute('data-index', String(idx));
+  }
+
   var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
   function swatch(paletteClass, ratio, caption, imgBasePath, animClass){
@@ -199,6 +225,43 @@
       '<span class="blob"></span>'+
       img+
       (caption ? '<span class="swatch-caption">'+caption+'</span>' : '')+
+      '</div>';
+  }
+
+  // Hero image for a piece's detail page. Most pieces have a single
+  // photo (falls back to plain swatch()). A piece with w.images > 1
+  // (extra fragments / in-room shots, named base-2, base-3, ...) gets
+  // a small flip-through gallery with prev/next arrows instead.
+  function pieceGallery(w, kind, parentSlug, pieceSlug){
+    var base = pieceImg(kind, parentSlug, pieceSlug);
+    var count = w.images || 1;
+    if(count <= 1){
+      return swatch(w.palette, 'ratio-hero', null, base);
+    }
+    var frames = '';
+    for(var i = 1; i <= count; i++){
+      var imgBasePath = i === 1 ? base : base + '-' + i;
+      var candidates = IMG_EXTENSIONS.map(function(ext){ return imgBasePath+'.'+ext; });
+      var first = candidates[0];
+      var rest = candidates.slice(1).join('|');
+      var loadAttrs = i === 1 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+      frames += '<div class="gallery-frame'+(i===1?' active':'')+'">'+
+        '<img class="swatch-photo" src="'+first+'" data-fallbacks="'+rest+'" alt="" '+loadAttrs+' '+
+        'onload="this.classList.add(\'is-loaded\');this.closest(\'.swatch\').classList.add(\'has-photo\')" onerror="imgFallback(this)">'+
+      '</div>';
+    }
+    var dots = '';
+    for(var d = 0; d < count; d++){
+      dots += '<button type="button" class="gallery-dot'+(d===0?' active':'')+'" aria-label="Photo '+(d+1)+' of '+count+'" onclick="pieceGoto(this,'+d+')"></button>';
+    }
+    return '<div class="gallery-wrap" data-index="0">'+
+      '<div class="swatch '+w.palette+' ratio-hero gallery">'+
+        '<span class="blob"></span>'+
+        frames+
+        '<button type="button" class="gallery-arrow prev" aria-label="Previous photo" onclick="pieceNav(this,-1)"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7H3M11 1L3 7l8 6"/></svg></button>'+
+        '<button type="button" class="gallery-arrow next" aria-label="Next photo" onclick="pieceNav(this,1)"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h30M23 1l8 6-8 6"/></svg></button>'+
+      '</div>'+
+      '<div class="gallery-dots">'+dots+'</div>'+
       '</div>';
   }
 
@@ -319,7 +382,7 @@
       '<a class="back-link" href="#/art/'+c.slug+'" aria-label="Back to '+c.title+'">'+
         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>'+
       '</a>'+
-      '<div class="stage enter">'+swatch(w.palette,'ratio-hero',null, pieceImg('art', c.slug, workSlug))+'</div>'+
+      '<div class="stage enter">'+pieceGallery(w, 'art', c.slug, workSlug)+'</div>'+
       '<div class="detail-head enter enter-2" style="margin-bottom:var(--sp-3)">'+
         '<div class="eyebrow" style="margin-bottom:.9rem">'+c.title+'</div>'+
         '<h1>'+w.title+'</h1>'+
