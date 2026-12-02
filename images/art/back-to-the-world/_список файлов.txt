@@ -15,16 +15,20 @@ woman-in-pink-and-green.jpg       — Woman in Pink and Green (основное 
 woman-in-pink-and-green-2.jpg     — доп. фото: картина в интерьере
 woman-in-pink-and-green-3.jpg     — доп. фото: фрагмент
 woman-in-pink-and-green-4.jpg     — доп. фото: фрагмент
+woman-in-pink-and-green-5.jpg     — доп. фото: фрагмент (туфли, крупный план)
 boy-in-blue.jpg                   — Boy in Blue
 man-in-green.jpg                  — Man in Green (основное фото)
 man-in-green-2.jpg                — доп. фото: картина в интерьере
 man-in-green-3.jpg                — доп. фото: фрагмент
+man-in-green-4.jpg                — доп. фото: картина в интерьере (другой ракурс)
+man-in-green-5.jpg                — доп. фото: картина в интерьере (другой ракурс)
 man-in-yellow.jpg                 — Man in Yellow (основное фото)
 man-in-yellow-2.jpg               — доп. фото: картина в интерьере
 man-in-yellow-3.jpg               — доп. фото: фрагмент
 man-in-yellow-4.jpg               — доп. фото: фрагмент
 boy-in-purple.jpg                 — Boy in Purple (основное фото)
 boy-in-purple-2.jpg               — доп. фото: картина в интерьере
+boy-in-purple-3.jpg               — доп. фото: фрагмент (игрушечная лошадка, крупный план)
 
 Чтобы добавить ещё фото к любой картине — назовите файл так же,
 как основной, плюс "-2", "-3" и т.д. (например boy-in-blue-2.jpg),

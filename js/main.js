@@ -24,11 +24,11 @@
       works:[
         {title:'Gala in white', size:'170 × 55 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€6,700', palette:'pal-a', images:4},
         {title:'Girls in Blue', size:'150 × 150 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,300', palette:'pal-d', images:5},
-        {title:'Woman in Pink and Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-f', images:4},
+        {title:'Woman in Pink and Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-f', images:5},
         {title:'Boy in Blue', size:'160 × 110 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€4,500', palette:'pal-e'},
-        {title:'Man in Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-d', images:3},
+        {title:'Man in Green', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,700', palette:'pal-d', images:5},
         {title:'Man in Yellow', size:'120 × 120 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€3,900', palette:'pal-a', images:4},
-        {title:'Boy in Purple', size:'180 × 100 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,700', palette:'pal-b', images:2}
+        {title:'Boy in Purple', size:'180 × 100 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,700', palette:'pal-b', images:3}
       ]
     },
     {
@@ -208,6 +208,32 @@
     wrap.setAttribute('data-index', String(idx));
   }
 
+  // Touch/swipe support for the piece gallery (mobile): a horizontal
+  // swipe on the image flips to the next/previous photo, same as the
+  // arrow buttons. A short vertical or tiny drag is ignored so normal
+  // page scrolling still works.
+  window.galleryTouchStart = function(e, el){
+    var t = e.changedTouches[0];
+    el._swipeX = t.clientX;
+    el._swipeY = t.clientY;
+  };
+  window.galleryTouchEnd = function(e, el){
+    if(el._swipeX == null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - el._swipeX;
+    var dy = t.clientY - el._swipeY;
+    el._swipeX = null;
+    if(Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy)) return;
+    var wrap = el.closest('.gallery-wrap');
+    if(!wrap) return;
+    var frames = wrap.querySelectorAll('.gallery-frame');
+    if(frames.length < 2) return;
+    var idx = parseInt(wrap.getAttribute('data-index') || '0', 10);
+    var dir = dx < 0 ? 1 : -1;
+    idx = (idx + dir + frames.length) % frames.length;
+    setPieceFrame(wrap, idx);
+  };
+
   var arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
   function swatch(paletteClass, ratio, caption, imgBasePath, animClass){
@@ -255,7 +281,7 @@
       dots += '<button type="button" class="gallery-dot'+(d===0?' active':'')+'" aria-label="Photo '+(d+1)+' of '+count+'" onclick="pieceGoto(this,'+d+')"></button>';
     }
     return '<div class="gallery-wrap" data-index="0">'+
-      '<div class="swatch '+w.palette+' ratio-hero gallery">'+
+      '<div class="swatch '+w.palette+' ratio-hero gallery" ontouchstart="galleryTouchStart(event,this)" ontouchend="galleryTouchEnd(event,this)">'+
         '<span class="blob"></span>'+
         frames+
         '<button type="button" class="gallery-arrow prev" aria-label="Previous photo" onclick="pieceNav(this,-1)"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7H3M11 1L3 7l8 6"/></svg></button>'+
@@ -380,7 +406,7 @@
     return ''+
     '<div class="section" style="padding-top:var(--sp-4)">'+
       '<a class="back-link" href="#/art/'+c.slug+'" aria-label="Back to '+c.title+'">'+
-        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>'+
+        '<svg width="26" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7H3M11 1L3 7l8 6"/></svg>'+
       '</a>'+
       '<div class="stage enter">'+pieceGallery(w, 'art', c.slug, workSlug)+'</div>'+
       '<div class="detail-head enter enter-2" style="margin-bottom:var(--sp-3)">'+
@@ -404,7 +430,7 @@
     return ''+
     '<div class="section" style="padding-top:var(--sp-4)">'+
       '<a class="back-link" href="#/shop/'+s.slug+'" aria-label="Back to '+s.name+'">'+
-        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>'+
+        '<svg width="26" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7H3M11 1L3 7l8 6"/></svg>'+
       '</a>'+
       '<div class="stage enter">'+swatch(p.palette,'ratio-hero',null, pieceImg('shop', s.slug, productSlug))+'</div>'+
       '<div class="detail-head enter enter-2" style="margin-bottom:var(--sp-3)">'+
@@ -421,7 +447,7 @@
 
   function backLink(section,label){
     return '<button class="back-link" data-goto="'+section+'">'+
-      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>'+
+      '<svg width="26" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7H3M11 1L3 7l8 6"/></svg>'+
       label+
     '</button>';
   }
