@@ -301,6 +301,24 @@ a:hover > .swatch, .card-link:hover .swatch{ transform:scale(1.025); }
 }
 .gallery-dot.active{ background:var(--ink); transform:scale(1.35); }
 
+/* Mobile: the image fills the narrow screen edge-to-edge, so the
+   overlay arrows sit right on top of the painting and are easy to
+   miss / awkward to tap. Below 640px, move them out from on top of
+   the photo to a row underneath it instead, flanking the dots. */
+@media (max-width:640px){
+  .swatch.gallery{ overflow:visible; }
+  .gallery-arrow{
+    top:100%; transform:none; margin-top:.5rem;
+    filter:none; color:var(--ink-soft);
+  }
+  .gallery-arrow:hover{ color:var(--ink); }
+  .gallery-arrow.prev{ left:0; }
+  .gallery-arrow.prev:hover{ transform:translateX(-2px); }
+  .gallery-arrow.next{ right:0; }
+  .gallery-arrow.next:hover{ transform:translateX(2px); }
+  .gallery-dots{ margin-top:3.4rem; }
+}
+
 .swatch.pal-a{ --c1:#8CA898; --c2:#3E5A4C; }
 .swatch.pal-b{ --c1:#C77D53; --c2:#7C3A1D; }
 .swatch.pal-c{ --c1:#CBAF6E; --c2:#7C6329; }
