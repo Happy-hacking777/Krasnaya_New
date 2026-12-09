@@ -139,18 +139,18 @@ a:focus-visible, button:focus-visible{
     min-height:0; gap:.5rem;
     padding-top:.85rem; padding-bottom:.85rem;
   }
-  .wordmark{ font-size:.64rem; letter-spacing:.05em; white-space:nowrap; }
-  .nav{ gap:.65rem; }
-  .nav-links{ gap:.55rem; }
-  .nav-links a{ font-size:.6rem; letter-spacing:.05em; }
-  .nav-meta .icon-link svg{ width:14px; height:14px; }
+  .wordmark{ font-size:.8rem; letter-spacing:.06em; white-space:nowrap; }
+  .nav{ gap:.85rem; }
+  .nav-links{ gap:.7rem; }
+  .nav-links a{ font-size:.72rem; letter-spacing:.06em; }
+  .nav-meta .icon-link svg{ width:16px; height:16px; }
 }
 @media (max-width:400px){
-  .wordmark{ font-size:.56rem; letter-spacing:.03em; }
-  .nav{ gap:.45rem; }
-  .nav-links{ gap:.4rem; }
-  .nav-links a{ font-size:.53rem; letter-spacing:.03em; }
-  .nav-meta .icon-link svg{ width:13px; height:13px; }
+  .wordmark{ font-size:.68rem; letter-spacing:.04em; }
+  .nav{ gap:.55rem; }
+  .nav-links{ gap:.5rem; }
+  .nav-links a{ font-size:.62rem; letter-spacing:.04em; }
+  .nav-meta .icon-link svg{ width:14px; height:14px; }
 }
 
 /* ---------- hero banner ---------- */
