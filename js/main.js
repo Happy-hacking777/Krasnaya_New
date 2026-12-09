@@ -20,7 +20,7 @@
       description:
         "In this series, the artist explores the moment when a person becomes tired of constant communication with the outside world and of seeing themselves through the eyes, reactions and expectations of others.\n\n"+
         "The figures turned away seem to choose a space of silence, where nothing needs to be explained or displayed. The wall becomes a boundary between the outer and inner worlds, the visible and the hidden.\n\n"+
-        "What happens when a person stops being a reflection of the world around them and is left alone with themselves?",
+        "It becomes the moment when a person stops being a reflection of the world around them and is left alone with themselves.",
       works:[
         {title:'Gala in white', size:'170 × 55 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€6,700', palette:'pal-a', images:4},
         {title:'Girls in Blue', size:'150 × 150 cm', medium:'Oil on canvas', location:'Lisbon', year:'2026', price:'€5,300', palette:'pal-d', images:5},
@@ -38,7 +38,7 @@
       palette:'pal-a',
       teaser:'Childhood never truly disappears. It remains within us, changing and accumulating layers of experience as we grow older.',
       description:
-        "Childhood never truly disappears. It remains within us, changing and accumulating layers of experience as we grow older. Memories gradually lose their clarity and become almost physical — like old toys marked by cracks, worn surfaces and traces of time.\n\n"+
+        "Childhood never truly disappears. It remains within us, changing and accumulating layers of experience as we grow older. Memories gradually lose their clarity and become almost physical, like old toys marked by cracks, worn surfaces and traces of time.\n\n"+
         "In this series, Katya Krasnaya turns to toys as vessels of memory. Horses, dogs, bears and other familiar figures seem to have lived lives of their own. They have aged, yet they have not lost the essence of what they once were.\n\n"+
         "Their weathered surfaces become a metaphor for human memory and the passage of time. We change and grow older, gathering our own layers of experience, while continuing to carry within us the part of ourselves that once encountered these toys for the first time.\n\n"+
         "Childhood is not the past here. It is a state that continues to live within us, acquiring its own patina with time.",
@@ -65,11 +65,11 @@
       title:'In Between',
       years:'2024–2025',
       palette:'pal-f',
-      teaser:'Not every piece belongs to a single story — smaller studies made in the space between larger bodies of work.',
+      teaser:'Not every piece belongs to a single story. These are smaller studies made in the space between larger bodies of work.',
       description:
-        "Not every piece belongs to a single story. In Between brings together works that live outside of a fixed series — smaller studies, one-off ideas, and pieces made in the space between larger bodies of work.\n\n"+
+        "Not every piece belongs to a single story. In Between brings together works that live outside of a fixed series, including smaller studies, one-off ideas, and pieces made in the space between larger bodies of work.\n\n"+
         "Loosely connected by process rather than theme, they capture moments of experimentation: a form tested, a colour explored, an idea followed simply to see where it leads.\n\n"+
-        "Together they form a quieter, more open kind of collection — one that keeps growing alongside the more defined series.",
+        "Together they form a quieter, more open kind of collection, one that keeps growing alongside the more defined series.",
       works:[
         {title:'Study I', size:'40 × 30 cm', year:'2025', price:null, palette:'pal-c'},
         {title:'Fragment', size:'30 × 30 cm', year:'2024', price:null, palette:'pal-b'},
@@ -83,11 +83,10 @@
       title:'House/Chaos',
       years:'2025',
       palette:'pal-b',
-      teaser:'A home is meant to be a place of order and shelter — but what happens when chaos finds its way inside?',
+      teaser:'A home is meant to be a place of order and shelter, until chaos finds its way inside.',
       description:
-        "A home is meant to be a place of order and shelter. In this series, Katya Krasnaya looks at the moments when that order begins to shift — when objects, rooms and the people within them lose their fixed places.\n\n"+
-        "Chaos here is not only destruction, but also a new kind of freedom: a space where familiar things are rearranged and seen again for the first time.\n\n"+
-        "Draft copy — replace with final text.",
+        "A home is meant to be a place of order and shelter. In this series, Katya Krasnaya looks at the moments when that order begins to shift, when objects, rooms and the people within them lose their fixed places.\n\n"+
+        "Chaos here is more than destruction. It is also a new kind of freedom, a space where familiar things are rearranged and seen again for the first time.",
       works:[
         {title:'Marginalia', size:'30 × 30 cm', year:'2025', price:null, palette:'pal-c'},
         {title:'Echo', size:'50 × 40 cm', year:'2024', price:null, palette:'pal-e'},
@@ -106,19 +105,19 @@
       name:'Prints',
       palette:'pal-b',
       teaser:'Archival giclée prints of original paintings, produced in small numbered editions.',
-      description:'Archival giclée prints of original paintings, produced in small numbered editions on 300gsm cotton paper. Each print ships signed and rolled. Draft copy — replace with final text.',
+      description:'Archival giclée prints of original paintings, produced in small numbered editions on 300gsm cotton paper. Each print ships signed and rolled.',
       products:[
-        {name:'Horse — Giclée Print, A3', price:'€45', edition:'Edition of 50', palette:'pal-a', note:'Archival giclée on 300gsm cotton paper, signed and numbered — draft note, replace with real text.'},
-        {name:'The Wall — Giclée Print, A3', price:'€45', edition:'Edition of 50', palette:'pal-d'},
-        {name:'Bear — Giclée Print, A2', price:'€65', edition:'Edition of 30', palette:'pal-c'}
+        {name:'Horse Giclée Print, A3', price:'€45', edition:'Edition of 50', palette:'pal-a', note:'Archival giclée on 300gsm cotton paper, signed and numbered.'},
+        {name:'The Wall Giclée Print, A3', price:'€45', edition:'Edition of 50', palette:'pal-d'},
+        {name:'Bear Giclée Print, A2', price:'€65', edition:'Edition of 30', palette:'pal-c'}
       ]
     },
     {
       slug:'t-shirts',
       name:'T-shirts',
       palette:'pal-c',
-      teaser:'Original artwork printed on heavyweight cotton — wearable pieces from the studio.',
-      description:'Original artwork printed on heavyweight cotton, cut for an easy, everyday fit. Draft copy — replace with final text.',
+      teaser:'Original artwork printed on heavyweight cotton, wearable pieces from the studio.',
+      description:'Original artwork printed on heavyweight cotton, cut for an easy, everyday fit.',
       products:[
         {name:'Horse Tee', price:'€35', edition:null, palette:'pal-a'},
         {name:'Studio Tee', price:'€30', edition:null, palette:'pal-f'},
@@ -128,7 +127,7 @@
   ];
 
   var ABOUT = {
-    lede:'b. 1985, Leningrad — lives and works in Lisbon',
+    lede:'b. 1985, Leningrad. Lives and works in Lisbon',
     body:[
       "Katya Krasnaya is a self-taught artist born in 1985 in Leningrad, now Saint Petersburg, Russia. Her interest in art began early, growing out of a natural curiosity about objects, forms and visual expression.",
       "Her practice moves between painting, sculpture and object-making, exploring unexpected forms and visually striking characters that attract attention and invite closer looking.",
@@ -318,7 +317,7 @@
     }).join('');
 
     return ''+
-    '<div class="hero-banner enter"><img src="images/banner/banner.jpg" alt="Katya Krasnaya — paintings in the studio" width="2400" height="1180"></div>'+
+    '<div class="hero-banner enter"><img src="images/banner/banner.jpg" alt="Katya Krasnaya, paintings in the studio" width="2400" height="1180"></div>'+
     '<section class="section section--gallery" id="art">'+
       '<div class="section-head section-head--center">'+
         '<h2 class="enter">gallery</h2>'+
@@ -434,7 +433,7 @@
       '</a>'+
       '<div class="stage enter">'+swatch(p.palette,'ratio-hero',null, pieceImg('shop', s.slug, productSlug))+'</div>'+
       '<div class="detail-head enter enter-2" style="margin-bottom:var(--sp-3)">'+
-        '<div class="eyebrow" style="margin-bottom:.9rem">Shop — '+s.name+'</div>'+
+        '<div class="eyebrow" style="margin-bottom:.9rem">Shop · '+s.name+'</div>'+
         '<h1>'+p.name+'</h1>'+
       '</div>'+
       '<div class="piece-meta enter enter-2">'+

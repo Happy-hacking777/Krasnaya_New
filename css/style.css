@@ -131,14 +131,35 @@ a:focus-visible, button:focus-visible{
 .mail-link{ font-family:var(--font-mono); font-size:.75rem; color:var(--ink-soft); }
 .mail-link:hover{ color:var(--patina-deep); }
 @media (max-width:760px){
-  .mail-link{ display:none; }
-  .nav-links{ gap:1.1rem; }
-  .wordmark{ font-size:.88rem; letter-spacing:.1em; }
+  /* Two-row header on mobile: wordmark + email on top, nav links +
+     Instagram icon below. .nav and .nav-meta are unwrapped with
+     display:contents so their children (nav-links, icon-link,
+     mail-link) can be placed directly as grid items — the email no
+     longer needs to be hidden to make room, it just moves to the
+     top row next to the site name. */
+  .site-header .wrap{
+    display:grid;
+    grid-template-columns:1fr auto;
+    grid-template-areas:
+      "word mail"
+      "links icon";
+    row-gap:.6rem;
+    align-items:center;
+    min-height:0;
+    padding-top:.9rem; padding-bottom:.9rem;
+  }
+  .nav{ display:contents; }
+  .nav-meta{ display:contents; }
+  .wordmark{ grid-area:word; font-size:.88rem; letter-spacing:.1em; }
+  .mail-link{ grid-area:mail; display:inline; justify-self:end; font-size:.68rem; }
+  .nav-links{ grid-area:links; gap:1.1rem; }
+  .icon-link{ grid-area:icon; justify-self:end; }
 }
 @media (max-width:400px){
   .nav-links{ gap:.8rem; }
   .nav-links a{ font-size:.7rem; }
   .wordmark{ font-size:.74rem; letter-spacing:.06em; }
+  .mail-link{ font-size:.62rem; }
 }
 
 /* ---------- hero banner ---------- */
