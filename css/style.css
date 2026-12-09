@@ -167,11 +167,26 @@ a:focus-visible, button:focus-visible{
   margin-top:var(--sp-4);
   aspect-ratio:2.03 / 1; overflow:hidden; border-radius:2px;
   background:var(--surface-raised);
+  position:relative;
 }
 .hero-banner img{ display:block; width:100%; height:100%; object-fit:cover; }
 @media (max-width:640px){
   .hero-banner{ margin-top:var(--sp-2); aspect-ratio:16 / 10; }
 }
+
+/* Auto-advancing hero carousel (2+ studio photos): a flex track of
+   full-width slides plus a cloned first slide at the end, shifted
+   left with CSS transforms so the loop never has to jump backward.
+   Swipeable by touch on mobile (see heroTouchStart/heroTouchEnd in
+   main.js); falls back to a single plain <img> when there's only
+   one photo (see heroBanner() in main.js). */
+.hero-track{
+  display:flex; width:100%; height:100%;
+  transition:transform .75s cubic-bezier(.2,.7,.3,1);
+}
+.hero-track.no-anim{ transition:none; }
+.hero-slide{ flex:0 0 100%; width:100%; height:100%; }
+.hero-slide img{ display:block; width:100%; height:100%; object-fit:cover; }
 
 /* ---------- section shell ---------- */
 .section{ padding:var(--sp-6) 0; }

@@ -290,6 +290,97 @@
       '</div>';
   }
 
+  // Homepage hero: 1-3 studio photos that auto-advance (always
+  // shifting left, looping seamlessly via a cloned first slide) and
+  // can also be swiped manually on touch devices. Falls back to a
+  // single static image if only banner.jpg exists.
+  var HERO_IMAGES = ['images/banner/banner.jpg','images/banner/banner-2.jpg','images/banner/banner-3.jpg'];
+
+  function heroBanner(){
+    if(HERO_IMAGES.length <= 1){
+      return '<div class="hero-banner enter"><img src="'+HERO_IMAGES[0]+'" alt="Katya Krasnaya, paintings in the studio" width="2400" height="1180"></div>';
+    }
+    var slides = HERO_IMAGES.map(function(src, i){
+      return '<div class="hero-slide"><img src="'+src+'" alt="Katya Krasnaya, paintings in the studio" '+
+        (i===0 ? 'width="2400" height="1180" loading="eager" fetchpriority="high"' : 'loading="lazy"')+'></div>';
+    }).join('');
+    var clone = '<div class="hero-slide" aria-hidden="true"><img src="'+HERO_IMAGES[0]+'" alt="" loading="lazy"></div>';
+    return '<div class="hero-banner enter">'+
+      '<div class="hero-track" data-index="0" data-count="'+HERO_IMAGES.length+'" '+
+        'ontouchstart="heroTouchStart(event,this)" ontouchend="heroTouchEnd(event,this)">'+
+        slides + clone +
+      '</div>'+
+    '</div>';
+  }
+
+  function setHeroTransform(track, idx, animated){
+    if(!animated){
+      track.classList.add('no-anim');
+      track.style.transform = 'translateX(-'+(idx*100)+'%)';
+      void track.offsetWidth; // force reflow so the jump is committed before re-enabling the transition
+      track.classList.remove('no-anim');
+    } else {
+      track.style.transform = 'translateX(-'+(idx*100)+'%)';
+    }
+  }
+
+  function heroNext(track){
+    var count = parseInt(track.getAttribute('data-count')||'3', 10);
+    var idx = parseInt(track.getAttribute('data-index')||'0', 10) + 1;
+    setHeroTransform(track, idx, true);
+    track.setAttribute('data-index', String(idx));
+    if(idx === count){
+      var onEnd = function(e){
+        if(e.propertyName && e.propertyName !== 'transform') return;
+        track.removeEventListener('transitionend', onEnd);
+        setHeroTransform(track, 0, false);
+        track.setAttribute('data-index', '0');
+      };
+      track.addEventListener('transitionend', onEnd);
+    }
+  }
+
+  function heroPrev(track){
+    var count = parseInt(track.getAttribute('data-count')||'3', 10);
+    var idx = parseInt(track.getAttribute('data-index')||'0', 10);
+    if(idx === 0){
+      // Jump to the cloned slide first (visually identical to slide 0),
+      // then animate backward from there — looks like a normal "previous".
+      setHeroTransform(track, count, false);
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          var next = count - 1;
+          setHeroTransform(track, next, true);
+          track.setAttribute('data-index', String(next));
+        });
+      });
+      return;
+    }
+    idx -= 1;
+    setHeroTransform(track, idx, true);
+    track.setAttribute('data-index', String(idx));
+  }
+
+  var heroTimer = null;
+  function initHeroBanner(){
+    if(heroTimer){ clearInterval(heroTimer); heroTimer = null; }
+    var track = document.querySelector('.hero-track');
+    if(!track) return;
+    heroTimer = setInterval(function(){ heroNext(track); }, 5200);
+  }
+
+  window.heroTouchStart = function(e, track){
+    track._heroTouchX = e.changedTouches[0].clientX;
+  };
+  window.heroTouchEnd = function(e, track){
+    if(track._heroTouchX == null) return;
+    var dx = e.changedTouches[0].clientX - track._heroTouchX;
+    track._heroTouchX = null;
+    if(Math.abs(dx) < 40) return;
+    if(dx < 0){ heroNext(track); } else { heroPrev(track); }
+    initHeroBanner(); // restart the auto-advance timer after a manual swipe
+  };
+
   /* ================= VIEWS ================= */
 
   function viewHome(){
@@ -317,7 +408,7 @@
     }).join('');
 
     return ''+
-    '<div class="hero-banner enter"><img src="images/banner/banner.jpg" alt="Katya Krasnaya, paintings in the studio" width="2400" height="1180"></div>'+
+    heroBanner()+
     '<section class="section section--gallery" id="art">'+
       '<div class="section-head section-head--center">'+
         '<h2 class="enter">gallery</h2>'+
@@ -488,6 +579,7 @@
       html = viewHome();
     }
     app.innerHTML = html;
+    initHeroBanner();
 
     if(window.__scrollTarget){
       var id = window.__scrollTarget; window.__scrollTarget = null;
