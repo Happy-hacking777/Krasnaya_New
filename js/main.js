@@ -551,14 +551,15 @@
   var app = document.getElementById('app');
 
   function goHome(sectionId){
-    var wasHome = (location.hash === '' || location.hash === '#/' );
-    if(wasHome){
-      var t = document.getElementById(sectionId);
-      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
-    } else {
-      window.__scrollTarget = sectionId;
-      location.hash = '/';
-    }
+    // Some targets (like the footer's #contact) are static markup that
+    // exists on every page, not just the homepage — if it's already in
+    // the DOM, just scroll straight to it. Targets that only exist
+    // inside the homepage view (like #art/#about) fall through to the
+    // old behaviour: navigate home first, then scroll once rendered.
+    var t = document.getElementById(sectionId);
+    if(t){ t.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    window.__scrollTarget = sectionId;
+    location.hash = '/';
   }
 
   function render(){

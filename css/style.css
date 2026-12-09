@@ -131,35 +131,30 @@ a:focus-visible, button:focus-visible{
 .mail-link{ font-family:var(--font-mono); font-size:.75rem; color:var(--ink-soft); }
 .mail-link:hover{ color:var(--patina-deep); }
 @media (max-width:760px){
-  /* Two-row header on mobile: wordmark + email on top, nav links +
-     Instagram icon below. .nav and .nav-meta are unwrapped with
-     display:contents so their children (nav-links, icon-link,
-     mail-link) can be placed directly as grid items — the email no
-     longer needs to be hidden to make room, it just moves to the
-     top row next to the site name. */
+  /* Two-row header on mobile: wordmark + Instagram icon on top,
+     nav links (Art / About / Contact) below. .nav is unwrapped with
+     display:contents so nav-links and nav-meta can be placed
+     directly as grid items. */
   .site-header .wrap{
     display:grid;
     grid-template-columns:1fr auto;
     grid-template-areas:
-      "word mail"
-      "links icon";
+      "word icon"
+      "links links";
     row-gap:.6rem;
     align-items:center;
     min-height:0;
     padding-top:.9rem; padding-bottom:.9rem;
   }
   .nav{ display:contents; }
-  .nav-meta{ display:contents; }
   .wordmark{ grid-area:word; font-size:.88rem; letter-spacing:.1em; }
-  .mail-link{ grid-area:mail; display:inline; justify-self:end; font-size:.68rem; }
+  .nav-meta{ grid-area:icon; justify-self:end; }
   .nav-links{ grid-area:links; gap:1.1rem; }
-  .icon-link{ grid-area:icon; justify-self:end; }
 }
 @media (max-width:400px){
   .nav-links{ gap:.8rem; }
   .nav-links a{ font-size:.7rem; }
   .wordmark{ font-size:.74rem; letter-spacing:.06em; }
-  .mail-link{ font-size:.62rem; }
 }
 
 /* ---------- hero banner ---------- */
@@ -385,7 +380,7 @@ a:hover > .swatch, .card-link:hover .swatch{ transform:scale(1.025); }
 }
 .footer-mark{ font-family:var(--font-mono); font-weight:500; font-size:.82rem; letter-spacing:.2em; text-transform:uppercase; }
 .provenance{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; color:var(--ink-soft); margin-top:.35rem; }
-.footer-links{ display:flex; align-items:center; gap:var(--sp-3); }
+.footer-links{ display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; row-gap:.6rem; }
 .footer-note{
   font-size:.82rem; line-height:1.55; color:var(--ink-soft);
   max-width:56ch; margin-top:var(--sp-3);
