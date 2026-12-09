@@ -131,24 +131,26 @@ a:focus-visible, button:focus-visible{
 .mail-link{ font-family:var(--font-mono); font-size:.75rem; color:var(--ink-soft); }
 .mail-link:hover{ color:var(--patina-deep); }
 @media (max-width:760px){
-  /* Two-row header on mobile: wordmark alone on top, nav links
-     (Art / About / Contact) plus the Instagram icon together on the
-     row below, the whole group right-aligned to match the site's
-     reference layout. */
+  /* Single-row header on mobile, condensed to fit: wordmark on the
+     left, nav links (Art / About / Contact) and the Instagram icon
+     on the right, all on one line like the desktop layout. */
   .site-header .wrap{
-    display:flex; flex-direction:column; align-items:stretch;
-    row-gap:.6rem;
-    min-height:0;
-    padding-top:.9rem; padding-bottom:.9rem;
+    display:flex; flex-direction:row; align-items:center; justify-content:space-between;
+    min-height:0; gap:.5rem;
+    padding-top:.85rem; padding-bottom:.85rem;
   }
-  .wordmark{ font-size:.88rem; letter-spacing:.1em; }
-  .nav{ justify-content:flex-end; gap:var(--sp-3); }
-  .nav-links{ gap:1.1rem; }
+  .wordmark{ font-size:.64rem; letter-spacing:.05em; white-space:nowrap; }
+  .nav{ gap:.65rem; }
+  .nav-links{ gap:.55rem; }
+  .nav-links a{ font-size:.6rem; letter-spacing:.05em; }
+  .nav-meta .icon-link svg{ width:14px; height:14px; }
 }
 @media (max-width:400px){
-  .nav-links{ gap:.8rem; }
-  .nav-links a{ font-size:.7rem; }
-  .wordmark{ font-size:.74rem; letter-spacing:.06em; }
+  .wordmark{ font-size:.56rem; letter-spacing:.03em; }
+  .nav{ gap:.45rem; }
+  .nav-links{ gap:.4rem; }
+  .nav-links a{ font-size:.53rem; letter-spacing:.03em; }
+  .nav-meta .icon-link svg{ width:13px; height:13px; }
 }
 
 /* ---------- hero banner ---------- */
